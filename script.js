@@ -73,14 +73,18 @@ function renderField() {
     // reset all cells (GB, DC, ...)
     slotSelect.querySelectorAll('option').forEach(function (option) {
         if (option.value === "") return;
-        document.querySelector('.' + option.value).textContent = option.value.slice(0, 2).toUpperCase();
+        const cell = document.querySelector('.' + option.value);
+        cell.textContent = option.value.slice(0, 2).toUpperCase();
+        cell.classList.remove('has-player');
     });
 
     // write each placed player's name
     players.forEach(function (player) {
-        if (player.slot) {
-            document.querySelector('.' + player.slot).textContent = player.name;
-        }
+        if (!player.slot) return;
+        const cell = document.querySelector('.' + player.slot);
+        if (!cell) return;
+        cell.textContent = player.name;
+        cell.classList.add('has-player');
     });
 }
 

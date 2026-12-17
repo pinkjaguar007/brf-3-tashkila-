@@ -6,6 +6,8 @@ Individual project for the web development training at **YouCode Safi**.
 
 **Live demo:** https://brf-3.vercel.app
 
+![Tachkila lineup builder with the 4-4-2 formation filled](screenshot.png)
+
 ## Features
 
 - Add a player from a modal: full name, position (Gardien, Défenseur, Milieu, Attaquant) and number (1 to 99).
