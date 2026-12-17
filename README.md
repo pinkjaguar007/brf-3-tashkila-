@@ -1,57 +1,23 @@
-# TACHKILA – Atlas FC Lineup Builder
+# TACHKILA – 4-4-2 Lineup Builder
 
-An interactive **4-4-2 lineup builder** for the amateur football club **Atlas FC**. The coach manages the squad, then places players on a pitch built with native CSS Grid, without ever reloading the page.
+An interactive **4-4-2 lineup builder** for a fictional amateur football club (Atlas FC). You manage the squad and place players on a pitch built with native CSS Grid, without reloading the page.
 
-Built as a individual project for the web development training at **YouCode Safi**.
+Individual project for the web development training at **YouCode Safi**.
 
-- **Live demo:** [your-project.vercel.app](https://your-project.vercel.app) <!-- replace with your Vercel link -->
-- **Task planning (Jira):** [link to your Jira board](https://your-workspace.atlassian.net) <!-- replace with your Jira link -->
-
-<!-- Add a screenshot of the app here:
-![TACHKILA screenshot](images/screenshot.png)
--->
-
----
-
-## Table of contents
-
-1. [Context](#context)
-2. [Features](#features)
-3. [Tech stack](#tech-stack)
-4. [Project structure](#project-structure)
-5. [The pitch (CSS Grid)](#the-pitch-css-grid)
-6. [Data model](#data-model)
-7. [How to use](#how-to-use)
-8. [Getting started](#getting-started)
-9. [Deployment](#deployment)
-10. [Project planning](#project-planning)
-11. [Roadmap](#roadmap)
-12. [Author](#author)
-
----
-
-## Context
-
-Atlas FC wants to digitalise the preparation of its team lineups. The coach needs to:
-
-- manage the squad (add, edit and delete a player with a name, a position and a number);
-- see a schematic pitch with the 11 positions of a 4-4-2;
-- assign players to positions;
-- tell positions apart at a glance with a colour code.
-
-This project practises DOM manipulation (selection, traversal, creation, modification, deletion), event handling, form handling, and responsive integration with Tailwind CSS and CSS Grid.
+**Live demo:** https://brf-3.vercel.app
 
 ## Features
 
-**Squad management**
 - Add a player from a modal: full name, position (Gardien, Défenseur, Milieu, Attaquant) and number (1 to 99).
-- Player list in the sidebar, built from an HTML `<template>`, one card per player (number, name, coloured dot).
-- Click a card to select a player; his name appears in the selection panel.
-- Edit the selected player (name and number) in a prefilled modal.
-- Delete the selected player; he is also removed from the pitch.
+- Squad list in the sidebar rendered from an HTML `<template>`, one card per player (number, name, coloured dot).
+- Click a card to select a player, then pick a position in the select to place him on the pitch.
+- A position holds one player: placing a new player in a taken position replaces the previous one.
+- Edit the selected player (name, number and position) in a prefilled modal, or delete him (he also leaves the pitch).
 - Live squad counter ("x joueur(s)").
+- Everything is saved in `localStorage` (key `localstoragedata`) and restored on reload.
+- Responsive layout for tablet and mobile; modals close with `Esc` or a click on the backdrop.
 
-**Colour code**
+## Colour code
 
 | Position | Short | Colour |
 |---|---|---|
@@ -62,15 +28,6 @@ This project practises DOM manipulation (selection, traversal, creation, modific
 
 The legend is in the header and each player card shows a dot in the colour of his position.
 
-**Pitch**
-- 12 columns × 9 rows grid, every cell written in HTML and positioned in CSS (`grid-column` / `grid-row`).
-- The 11 positions of the 4-4-2 are highlighted with the colour of their line.
-- Assign the selected player to a position with the select in the sidebar. If the position is already taken, the new player replaces the previous one.
-- The player's name is displayed in his position on the pitch.
-
-**Persistence**
-- The squad (including each player's assigned position) is saved in `localStorage` and loaded when the app starts.
-
 ## Tech stack
 
 | Technology | Usage |
@@ -80,13 +37,12 @@ The legend is in the header and each player card shows a dot in the colour of hi
 | CSS Grid (native, `style.css`) | The pitch and its 11 positions |
 | Vanilla JavaScript (ES6) | DOM manipulation, events, state management |
 | localStorage | Saving the squad in the browser |
-| Git / GitHub | Version control |
 | Vercel | Hosting |
 
 ## Project structure
 
 ```
-tachkila/
+brf-3-tashkila-/
 ├── index.html      # Page structure: header, sidebar, pitch, modals, player template
 ├── style.css       # Native CSS Grid for the pitch and the 11 positions
 ├── script.js       # App logic: state, rendering, events, localStorage
@@ -139,66 +95,22 @@ Players are stored in an array of objects, synchronised with `localStorage` (key
 
 ## How to use
 
-1. Click **+ Ajoute un joueur**, fill in the name, choose a position, enter a number and click **Ajouter**.
-2. The player appears in **liste des joueurs**. Click his card to select him.
+1. Click **+ Ajouter un joueur**, fill in the name, choose a position, enter a number and click **Ajouter**.
+2. The player appears in **Liste des joueurs**. Click his card to select him.
 3. Pick a position in the **Choisir une position** select to place him on the pitch.
-4. With a player selected, use **Modifier** to change his name or number, or **Supprimer** to remove him.
+4. With a player selected, use **Modifier** to change his name, number or position, or **Supprimer** to remove him.
 
-## Getting started
+## Run locally
 
 No build step is needed. Tailwind CSS is loaded from a CDN, so an internet connection is required.
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/<your-username>/<your-repo>.git
-
-# 2. Go into the project folder
-cd <your-repo>
-
-# 3. Open index.html in your browser
-#    (or use the "Live Server" extension in VS Code)
+git clone https://github.com/pinkjaguar007/brf-3-tashkila-.git
+cd brf-3-tashkila-
+# open index.html in the browser, or use the Live Server extension in VS Code
 ```
-
-## Deployment
-
-The project is a static site hosted on **Vercel**:
-
-1. Push the project to GitHub.
-2. On [vercel.com](https://vercel.com), click **Add New → Project** and import the repository.
-3. Keep the default settings (no framework, no build command) and click **Deploy**.
-
-Every `git push` to the main branch redeploys the site automatically.
-
-## Project planning
-
-The tasks are planned in Jira (see the link at the top of this file). The brief is split over 7 days:
-
-| Day | Date | Focus |
-|---|---|---|
-| 1 | 19/10 | Git repository, task planning, HTML / Tailwind structure |
-| 2 | 20/10 | Pitch in native CSS Grid, modal open / close |
-| 3 | 21/10 | Form validation, add a player, coloured list, first Vercel deployment |
-| 4 | 22/10 | Assign a player to a position, display on the pitch, counters |
-| 5 | 23/10 | Delete and edit a player |
-| 6 | 26/10 | Messages, localStorage, responsive, error-case tests |
-| 7 | 27/10 | Bonus, README, final delivery on Git and Vercel |
-
-## Roadmap
-
-Improvements planned or still to do:
-
-- [ ] Real-time form validation with regex and error messages under each field (name: letters only, 3 to 30 characters; number: 1 to 99 and unique)
-- [ ] Only accept a player on a position that matches his role (a goalkeeper cannot play as a striker)
-- [ ] Allow changing the position in the edit modal
-- [ ] Close the modals with `Esc` or a click on the backdrop
-- [ ] Success / error messages that disappear after 3 seconds
-- [ ] "Joueurs placés : x / 11" counter, "Sur le banc" option and faded card for placed players
-- [ ] Confirmation before deleting a player
-- [ ] Fully responsive layout (desktop, tablet, mobile)
-- [ ] Accessibility (WCAG) and W3C HTML validation pass
-- [ ] Bonus: drag & drop, automatic placement, filter the list by position
 
 ## Author
 
-**[Your Name]** – YouCode Safi
-GitHub: [@your-username](https://github.com/your-username)
+Younes Wardi – YouCode Safi
+GitHub: [@pinkjaguar007](https://github.com/pinkjaguar007)

@@ -1,279 +1,290 @@
 const openBtn = document.getElementById('openmodal');
 const modal = document.getElementById('playermodal');
 
-
 const closeBtn = document.getElementById('closemodal');
-closeBtn.addEventListener('click', closeModal);
+const playerform = document.querySelector('#add-form');
+const anuller = document.querySelector('#anuller-button');
 
-const playerform = document.querySelector('form')
+const namep = document.querySelector('#player-name');
+const numberp = document.querySelector('#player-number');
 
+let selectedRole = "";
 
-const anuller = document.querySelector('#anuller-button')
-anuller.addEventListener('click', closeModal)
+const roleButtons = document.querySelectorAll('#playermodal .add-position button');
 
+roleButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        selectedRole = btn.dataset.role;
+        roleButtons.forEach(function (b) {
+            b.classList.remove('ring-2', 'ring-white');
+        });
+        btn.classList.add('ring-2', 'ring-white'); // highlights the chosen button
+    });
+});
+
+function resetRole() {
+    selectedRole = "";
+    roleButtons.forEach(function (b) {
+        b.classList.remove('ring-2', 'ring-white');
+    });
+}
 
 openBtn.addEventListener('click', function () {
     modal.classList.remove('hidden');
     modal.classList.add('flex');
 });
 
-
 function closeModal() {
     modal.classList.add('hidden');
     modal.classList.remove('flex');
+    playerform.reset();
     resetRole();
 }
 
+closeBtn.addEventListener('click', closeModal);
+anuller.addEventListener('click', closeModal);
 
-
-
-const namep = document.querySelector('#player-name')
-
-const numberp = document.querySelector('#player-number')
-
-let selectedRole = ""
-
-const roleButtons = document.querySelectorAll('#playermodal .add-position button')
-
-roleButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-        selectedRole = btn.dataset.role
-        roleButtons.forEach(function (b) {
-            b.classList.remove('ring-2', 'ring-white')
-        })
-        btn.classList.add('ring-2', 'ring-white')   // highlights the chosen button
-    })
-})
-
-function resetRole() {
-    selectedRole = ""
-    roleButtons.forEach(function (b) {
-        b.classList.remove('ring-2', 'ring-white')
-    })
-}
+modal.addEventListener('click', function (event) {
+    if (event.target === modal) closeModal();
+});
 
 const roleColors = {
     gardien: 'bg-amber-400',
     defenseur: 'bg-blue-500',
     milieu: 'bg-green-500',
     attaquant: 'bg-red-500'
-}
+};
 
+const selectedTitle = document.querySelector('#selected-player');
 
-const selectedTitle = document.querySelector('#selected-player')
+let selectedId = null;
 
+// slot position
 
-let selectedId = null
-
-
-
-// slot position 
-
-const slotSelect = document.querySelector('#players-list')
-
-function renderField() {
-    // reset all cells (GB, DC, ...)
-    slotSelect.querySelectorAll('option').forEach(function (option) {
-        if (option.value === "") return
-        document.querySelector('.' + option.value).textContent = option.value.slice(0, 2).toUpperCase()
-    })
-
-    // write each placed player's name
-    players.forEach(function (player) {
-        if (player.slot) {
-            document.querySelector('.' + player.slot).textContent = player.name
-        }
-    })
-}
-
-slotSelect.addEventListener('change', function () {
-    if (selectedId === null || slotSelect.value === "") return
-
-    // free the position if someone is already there
-    players.forEach(function (p) {
-        if (p.slot === slotSelect.value) p.slot = ""
-    })
-
-    const index = players.findIndex(function (p) {
-        return p.id === selectedId
-    })
-
-    players[index].slot = slotSelect.value
-    sendtolocalstorage()
-    renderField()
-})
-
+const slotSelect = document.querySelector('#players-list');
 
 const players = JSON.parse(localStorage.getItem("localstoragedata")) || [];
 
 function sendtolocalstorage() {
-
-
-    localStorage.setItem("localstoragedata", JSON.stringify(players))
-
-
-
-
+    localStorage.setItem("localstoragedata", JSON.stringify(players));
 }
 
-//adding a player to the local
+function renderField() {
+    // reset all cells (GB, DC, ...)
+    slotSelect.querySelectorAll('option').forEach(function (option) {
+        if (option.value === "") return;
+        document.querySelector('.' + option.value).textContent = option.value.slice(0, 2).toUpperCase();
+    });
 
-const addbutton = document.getElementById("ajouter")
+    // write each placed player's name
+    players.forEach(function (player) {
+        if (player.slot) {
+            document.querySelector('.' + player.slot).textContent = player.name;
+        }
+    });
+}
 
+slotSelect.addEventListener('change', function () {
+    if (selectedId === null || slotSelect.value === "") return;
+
+    // free the position if someone is already there
+    players.forEach(function (p) {
+        if (p.slot === slotSelect.value) p.slot = "";
+    });
+
+    const index = players.findIndex(function (p) {
+        return p.id === selectedId;
+    });
+
+    if (index === -1) return;
+
+    players[index].slot = slotSelect.value;
+    sendtolocalstorage();
+    renderField();
+});
+
+// adding a player to the local
+
+const addbutton = document.getElementById("ajouter");
 
 playerform.addEventListener('submit', function (event) {
-
-    event.preventDefault();
-
     event.preventDefault();
 
     if (selectedRole === "") {
-        alert("Choisis un poste")
-        return
+        alert("Choisis un poste");
+        return;
     }
 
-
     const player = {
-        name: namep.value,
+        name: namep.value.trim(),
         id: Date.now(),
         number: numberp.value,
         role: selectedRole,
+        slot: ""
+    };
 
-    }
-
-    playerform.reset();
-
-    players.push(player)
-
-    sendtolocalstorage()
-
-    renderPlayers()
-    closeModal()
-
-
-
-}
-
-)
-
+    players.push(player);
+    sendtolocalstorage();
+    renderPlayers();
+    closeModal();
+});
 
 // send player card to a list
 
-const container = document.querySelector('#players-container')
-const template = document.querySelector('#player-template')
-
-
+const container = document.querySelector('#players-container');
+const template = document.querySelector('#player-template');
 
 function renderPlayers() {
-    container.innerHTML = ""
+    container.innerHTML = "";
 
     players.forEach(function (player) {
-        const card = template.content.firstElementChild.cloneNode(true)
+        const card = template.content.firstElementChild.cloneNode(true);
 
-        card.querySelector(".player-name").textContent = player.name
-        card.querySelector(".player-number").textContent = player.number
+        card.querySelector(".player-name").textContent = player.name;
+        card.querySelector(".player-number").textContent = player.number;
 
-        card.querySelector(".player-name").textContent = player.name
-        card.querySelector(".player-number").textContent = player.number
-
-        const dot = card.querySelector(".player-dot")
+        const dot = card.querySelector(".player-dot");
         if (player.role) {
-            dot.classList.add(roleColors[player.role])
+            dot.classList.add(roleColors[player.role]);
         } else {
-            dot.remove()   // old players saved without a position
+            dot.remove(); // old players saved without a position
         }
 
         card.addEventListener('click', function () {
-            selectedId = player.id
-            selectedTitle.textContent = player.name
-        })
+            selectedId = player.id;
+            selectedTitle.textContent = player.name;
+            slotSelect.value = player.slot || "";
+        });
 
-        container.appendChild(card)
-    })
+        container.appendChild(card);
+    });
 
-    document.querySelector('#players-count').textContent = players.length + " joueur(s)"
+    document.querySelector('#players-count').textContent = players.length + " joueur(s)";
 }
 
-renderPlayers()
+renderPlayers();
+renderField();
 
 //// delete button
 
-const deleteBtn = document.querySelector('#delete-btn')
+const deleteBtn = document.querySelector('#delete-btn');
 
 deleteBtn.addEventListener('click', function () {
-    if (selectedId === null) return
+    if (selectedId === null) return;
 
     const index = players.findIndex(function (p) {
-        return p.id === selectedId
-    })
+        return p.id === selectedId;
+    });
 
-    players.splice(index, 1)
-    sendtolocalstorage()
+    if (index === -1) return;
 
-    selectedId = null
-    selectedTitle.textContent = "no players is selected"
-    renderPlayers()
-    renderField()
-})
+    players.splice(index, 1);
+    sendtolocalstorage();
 
+    selectedId = null;
+    selectedTitle.textContent = "Aucun joueur sélectionné";
+    slotSelect.value = "";
+    renderPlayers();
+    renderField();
+});
 
+///// edit modal
 
+const editbtn = document.querySelector('#edit-btn');
+const editModal = document.querySelector('#edit-modal');
+const editForm = document.querySelector('#edit-form');
+const editName = document.querySelector('#edit-name');
+const editNumber = document.querySelector('#edit-number');
 
+const editRoleButtons = document.querySelectorAll('#edit-modal .edit-position button');
+let editRole = "";
 
+editRoleButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        editRole = btn.dataset.role;
+        editRoleButtons.forEach(function (b) {
+            b.classList.remove('ring-2', 'ring-white');
+        });
+        btn.classList.add('ring-2', 'ring-white');
+    });
+});
 
-
-
-///// edite modale
-
-const editbtn = document.querySelector('#edit-btn')
-const editModal = document.querySelector('#edit-modal')
-const editForm = document.querySelector('#edit-form')
-const editName = document.querySelector('#edit-name')
-const editNumber = document.querySelector('#edit-number')
+function resetEditRole() {
+    editRole = "";
+    editRoleButtons.forEach(function (b) {
+        b.classList.remove('ring-2', 'ring-white');
+    });
+}
 
 //// fill the inputs and open the modal
 
-
 editbtn.addEventListener('click', function () {
-    if (selectedId === null) return
+    if (selectedId === null) return;
 
     const index = players.findIndex(function (p) {
-        return p.id === selectedId
-    })
+        return p.id === selectedId;
+    });
 
-    editName.value = players[index].name
-    editNumber.value = players[index].number
+    if (index === -1) return;
 
-    editModal.classList.remove('hidden')
-    editModal.classList.add('flex')
-})
+    const player = players[index];
+
+    editName.value = player.name;
+    editNumber.value = player.number;
+
+    resetEditRole();
+    editRoleButtons.forEach(function (btn) {
+        if (btn.dataset.role === player.role) {
+            editRole = player.role;
+            btn.classList.add('ring-2', 'ring-white');
+        }
+    });
+
+    editModal.classList.remove('hidden');
+    editModal.classList.add('flex');
+});
 
 ///// click to save the new values
 
-
 editForm.addEventListener('submit', function (event) {
-    event.preventDefault()
+    event.preventDefault();
 
     const index = players.findIndex(function (p) {
-        return p.id === selectedId
-    })
+        return p.id === selectedId;
+    });
 
-    players[index].name = editName.value
-    players[index].number = editNumber.value
+    if (index === -1) return;
 
-    sendtolocalstorage()
-    selectedTitle.textContent = players[index].name
-    renderPlayers()
-    closeEditModal()
-})
+    players[index].name = editName.value.trim();
+    players[index].number = editNumber.value;
+    if (editRole !== "") {
+        players[index].role = editRole;
+    }
 
-///// 3. close the modal
+    sendtolocalstorage();
+    selectedTitle.textContent = players[index].name;
+    renderPlayers();
+    renderField();
+    closeEditModal();
+});
 
+///// close the modal
 
 function closeEditModal() {
-    editModal.classList.add('hidden')
-    editModal.classList.remove('flex')
+    editModal.classList.add('hidden');
+    editModal.classList.remove('flex');
+    resetEditRole();
 }
 
-document.querySelector('#edit-close').addEventListener('click', closeEditModal)
-document.querySelector('#edit-cancel').addEventListener('click', closeEditModal)
+document.querySelector('#edit-close').addEventListener('click', closeEditModal);
+document.querySelector('#edit-cancel').addEventListener('click', closeEditModal);
+
+editModal.addEventListener('click', function (event) {
+    if (event.target === editModal) closeEditModal();
+});
+
+document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    if (!modal.classList.contains('hidden')) closeModal();
+    if (!editModal.classList.contains('hidden')) closeEditModal();
+});
