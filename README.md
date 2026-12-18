@@ -2,7 +2,7 @@
 
 An interactive **4-4-2 lineup builder** for a fictional amateur football club (Atlas FC). You manage the squad and place players on a pitch built with native CSS Grid, without reloading the page.
 
-Individual project for the web development training at **YouCode Safi**.
+Individual web development project.
 
 **Live demo:** https://brf-3.vercel.app
 
@@ -114,5 +114,5 @@ cd brf-3-tashkila-
 
 ## Author
 
-Younes Wardi – YouCode Safi
+Younes Wardi
 GitHub: [@pinkjaguar007](https://github.com/pinkjaguar007)
